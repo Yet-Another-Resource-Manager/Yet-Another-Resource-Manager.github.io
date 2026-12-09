@@ -3,46 +3,142 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yet Another Resource Manager</title>
-  <meta name="description" content="GitHub Pages site for the Yet Another Resource Manager organization, served at the root path." />
+  <title>Yet Another Resource Manager — Projects</title>
+  <meta name="description" content="Yet Another Resource Manager: a gRPC-based resource manager split into 12 Go modules. Project overview and per-module summary." />
   <style>
     :root { color-scheme: light dark; }
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: radial-gradient(circle at 20% 20%, #1f2a44, #0b1020 60%);
-      color: #f5f7fb;
+      color: #f5f7fb; padding: 48px 20px;
     }
-    .card {
-      max-width: 640px; padding: 48px; text-align: center;
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .head {
+      padding: 40px; text-align: center;
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px; backdrop-filter: blur(6px);
     }
     h1 { margin: 0 0 8px; font-size: 2rem; }
-    p { margin: 8px 0; line-height: 1.6; opacity: 0.85; }
+    .sub { margin: 8px 0; line-height: 1.6; opacity: 0.85; }
     .badge {
-      display: inline-block; margin-top: 16px; padding: 6px 14px;
+      display: inline-block; margin-bottom: 16px; padding: 6px 14px;
       font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;
       border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; opacity: 0.9;
     }
-    a { color: #7fb4ff; }
+    h2 { margin: 32px 0 12px; font-size: 1.15rem; opacity: 0.95; }
+    a { color: #7fb4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px; margin-top: 8px;
+    }
+    .card {
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .card p { margin: 0; font-size: 0.85rem; line-height: 1.5; opacity: 0.8; }
+    .card .tag {
+      display: inline-block; margin-top: 8px; padding: 2px 8px;
+      font-size: 0.7rem; opacity: 0.7; letter-spacing: 0.03em;
+    }
+    .footer { margin-top: 32px; text-align: center; font-size: 0.8rem; opacity: 0.6; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <p class="badge">GitHub Pages</p>
-    <h1>Yet Another Resource Manager</h1>
-    <p>This site is served by <strong>GitHub Pages</strong> at the root path and is
-       deployed automatically from the <code>main</code> branch via GitHub Actions.</p>
-    <p>This is a placeholder landing page. Content will live here as it is built.</p>
-    <p>
-      <a href="https://github.com/Yet-Another-Resource-Manager/Yet-Another-Resource-Manager.github.io">
-        View the repository &rarr;
-      </a>
+  <div class="wrap">
+    <header class="head">
+      <p class="badge">GitHub Pages · 12 Go modules</p>
+      <h1>Yet Another Resource Manager</h1>
+      <p class="sub">
+        A gRPC-based resource-management service with pluggable infrastructure providers,
+        a bidirectional agent/daemon channel, MCP + HTTP/REST adapters, and pluggable
+        storage — split from the <code>resource-manager</code> monorepo into
+        <strong>12 independent Go modules</strong>.
+      </p>
+      <p class="sub">
+        <a href="PROJECTS.md">Full project summary (PROJECTS.md) &rarr;</a>
+      </p>
+    </header>
+
+    <h2>The modules</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>common</h3>
+        <p>Shared foundation: proto, resources, operations, mtls, adapters, daemon, databases
+        (sqlstore/sqlite/postgres), and user docs.</p>
+        <span class="tag">no internal deps</span>
+      </div>
+      <div class="card">
+        <h3>provider</h3>
+        <p>The provider interface + registry. Module path is <code>…/provider</code> but the
+        package is <code>providers</code>.</p>
+        <span class="tag">← common</span>
+      </div>
+      <div class="card">
+        <h3>provider-docker</h3>
+        <p>Docker/Podman provider: containers, volumes, images, networks, services.</p>
+        <span class="tag">tag: docker</span>
+      </div>
+      <div class="card">
+        <h3>provider-kubernetes</h3>
+        <p>Kubernetes provider: pods, services, deployments, namespaces.</p>
+        <span class="tag">tag: kubernetes</span>
+      </div>
+      <div class="card">
+        <h3>provider-certificate</h3>
+        <p>Certificate / CFSSL-CA provider: TLS certs, keys, and CSRs.</p>
+        <span class="tag">tag: certificate</span>
+      </div>
+      <div class="card">
+        <h3>provider-cfssl</h3>
+        <p>CFSSL provider. Build-tag gated: <code>//go:build cfssl</code>.</p>
+        <span class="tag">tag: cfssl</span>
+      </div>
+      <div class="card">
+        <h3>provider-onepassword</h3>
+        <p>1Password provider: vault metadata, secret items, and variables.</p>
+        <span class="tag">tag: onepassword</span>
+      </div>
+      <div class="card">
+        <h3>provider-linux</h3>
+        <p>Linux OS resource agent (was <code>providers/os/linux</code>).</p>
+        <span class="tag">tag: linux</span>
+      </div>
+      <div class="card">
+        <h3>agent</h3>
+        <p>The agent binary (<code>cmd/agent</code>) + <code>components/agent</code>. Links one
+        provider per build via build-tagged <code>with_*.go</code> files.</p>
+        <span class="tag">← common, provider, provider-*</span>
+      </div>
+      <div class="card">
+        <h3>server</h3>
+        <p>Central gRPC server (<code>cmd/server</code>) + docker-compose, Envoy load balancer,
+        and SQLite/PostgreSQL storage.</p>
+        <span class="tag">← common</span>
+      </div>
+      <div class="card">
+        <h3>client</h3>
+        <p>API adapters (<code>cmd/api</code>, MCP + HTTP/REST) and the Vue.js web UI
+        (<code>web/</code>).</p>
+        <span class="tag">← agent, common</span>
+      </div>
+      <div class="card">
+        <h3>tests</h3>
+        <p>Cross-module integration tests spanning the whole graph.</p>
+        <span class="tag">← everything</span>
+      </div>
+    </div>
+
+    <p class="footer">
+      Verified 2026-12-09 · every <code>go.mod</code> pins Go 1.26.10 ·
+      <a href="PROJECTS.md">details, dependency graph &amp; build notes</a>
     </p>
-  </main>
+  </div>
 </body>
 </html>

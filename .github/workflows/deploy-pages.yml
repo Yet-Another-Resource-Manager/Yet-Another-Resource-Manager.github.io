@@ -26,6 +26,7 @@ jobs:
           # Copy public static content to the deploy artifact.
           # Add any generated build output here as the project grows.
           cp index.html dist/ 2>/dev/null || true
+          cp PROJECTS.md dist/ 2>/dev/null || true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
