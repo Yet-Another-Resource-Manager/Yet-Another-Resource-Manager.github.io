@@ -42,6 +42,8 @@
       border-radius: 12px;
     }
     .card h3 { margin: 0 0 6px; font-size: 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .card h3 a { color: #f5f7fb; }
+    .card h3 a .ext { font-size: 0.75rem; opacity: 0.55; margin-left: 4px; }
     .card p { margin: 0; font-size: 0.85rem; line-height: 1.5; opacity: 0.8; }
     .card .tag {
       display: inline-block; margin-top: 8px; padding: 2px 8px;
@@ -69,69 +71,69 @@
     <h2>The modules</h2>
     <div class="grid">
       <div class="card">
-        <h3>common</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/common" target="_blank" rel="noopener">common<span class="ext">&nearr;</span></a></h3>
         <p>Shared foundation: proto, resources, operations, mtls, adapters, daemon, databases
         (sqlstore/sqlite/postgres), and user docs.</p>
         <span class="tag">no internal deps</span>
       </div>
       <div class="card">
-        <h3>provider</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider" target="_blank" rel="noopener">provider<span class="ext">&nearr;</span></a></h3>
         <p>The provider interface + registry. Module path is <code>…/provider</code> but the
         package is <code>providers</code>.</p>
-        <span class="tag">← common</span>
+        <span class="tag">&larr; common</span>
       </div>
       <div class="card">
-        <h3>provider-docker</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider-docker" target="_blank" rel="noopener">provider-docker<span class="ext">&nearr;</span></a></h3>
         <p>Docker/Podman provider: containers, volumes, images, networks, services.</p>
         <span class="tag">tag: docker</span>
       </div>
       <div class="card">
-        <h3>provider-kubernetes</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider-kubernetes" target="_blank" rel="noopener">provider-kubernetes<span class="ext">&nearr;</span></a></h3>
         <p>Kubernetes provider: pods, services, deployments, namespaces.</p>
         <span class="tag">tag: kubernetes</span>
       </div>
       <div class="card">
-        <h3>provider-certificate</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider-certificate" target="_blank" rel="noopener">provider-certificate<span class="ext">&nearr;</span></a></h3>
         <p>Certificate / CFSSL-CA provider: TLS certs, keys, and CSRs.</p>
         <span class="tag">tag: certificate</span>
       </div>
       <div class="card">
-        <h3>provider-cfssl</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider-cfssl" target="_blank" rel="noopener">provider-cfssl<span class="ext">&nearr;</span></a></h3>
         <p>CFSSL provider. Build-tag gated: <code>//go:build cfssl</code>.</p>
         <span class="tag">tag: cfssl</span>
       </div>
       <div class="card">
-        <h3>provider-onepassword</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider-onepassword" target="_blank" rel="noopener">provider-onepassword<span class="ext">&nearr;</span></a></h3>
         <p>1Password provider: vault metadata, secret items, and variables.</p>
         <span class="tag">tag: onepassword</span>
       </div>
       <div class="card">
-        <h3>provider-linux</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/provider-linux" target="_blank" rel="noopener">provider-linux<span class="ext">&nearr;</span></a></h3>
         <p>Linux OS resource agent (was <code>providers/os/linux</code>).</p>
         <span class="tag">tag: linux</span>
       </div>
       <div class="card">
-        <h3>agent</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/agent" target="_blank" rel="noopener">agent<span class="ext">&nearr;</span></a></h3>
         <p>The agent binary (<code>cmd/agent</code>) + <code>components/agent</code>. Links one
         provider per build via build-tagged <code>with_*.go</code> files.</p>
-        <span class="tag">← common, provider, provider-*</span>
+        <span class="tag">&larr; common, provider, provider-*</span>
       </div>
       <div class="card">
-        <h3>server</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/server" target="_blank" rel="noopener">server<span class="ext">&nearr;</span></a></h3>
         <p>Central gRPC server (<code>cmd/server</code>) + docker-compose, Envoy load balancer,
         and SQLite/PostgreSQL storage.</p>
-        <span class="tag">← common</span>
+        <span class="tag">&larr; common</span>
       </div>
       <div class="card">
-        <h3>client</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/client" target="_blank" rel="noopener">client<span class="ext">&nearr;</span></a></h3>
         <p>API adapters (<code>cmd/api</code>, MCP + HTTP/REST) and the Vue.js web UI
         (<code>web/</code>).</p>
-        <span class="tag">← agent, common</span>
+        <span class="tag">&larr; agent, common</span>
       </div>
       <div class="card">
-        <h3>tests</h3>
+        <h3><a href="https://github.com/Yet-Another-Resource-Manager/tests" target="_blank" rel="noopener">tests<span class="ext">&nearr;</span></a></h3>
         <p>Cross-module integration tests spanning the whole graph.</p>
-        <span class="tag">← everything</span>
+        <span class="tag">&larr; everything</span>
       </div>
     </div>
 
